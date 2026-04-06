@@ -1,0 +1,1 @@
+print("Partie 1")
