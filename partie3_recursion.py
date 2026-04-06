@@ -44,16 +44,41 @@ def fib_naif(n):
     return fib_naif(n - 1) + fib_naif(n - 2)
 
 
+def fib_memo(n, memo=None):
+    if memo is None:
+        memo = {}
+
+    if n in memo:
+        return memo[n]
+
+    if n == 0:
+        return SCORE_1
+    if n == 1:
+        return SCORE_2
+
+    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    return memo[n]
+
+
 # Test score_cumule
 resultat_score = score_cumule(joueurs_tries, 2)
 print()
 print("Score cumule des 2 meilleurs joueurs :", resultat_score)
 print()
 
-# Test fib_naif avec mesure du temps
+# Test fib_naif
 debut = time.perf_counter()
-resultat_fib = fib_naif(35)
+resultat_fib_naif = fib_naif(35)
 fin = time.perf_counter()
 
-print(f"fib_naif(35) = {resultat_fib}")
+print(f"fib_naif(35) = {resultat_fib_naif}")
+print(f"Temps : {fin - debut:.6f} s")
+print()
+
+# Test fib_memo
+debut = time.perf_counter()
+resultat_fib_memo = fib_memo(35)
+fin = time.perf_counter()
+
+print(f"fib_memo(35) = {resultat_fib_memo}")
 print(f"Temps : {fin - debut:.6f} s")
